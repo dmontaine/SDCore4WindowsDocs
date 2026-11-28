@@ -58,7 +58,16 @@ Every reason, warning and caveat that used to appear on them is here.
   OpenSSH, installed in `C:\Program Files\OpenSSH`; the one from Windows Update
   is in `C:\Windows\System32\OpenSSH`. SD treats both as Windows' own ssh server,
   and `ssh.server remove` removes whichever it finds: the first at once, the
-  second at the next restart.
+  second at once or at the next restart, as Windows decides.
+- **Both at once.** A Windows update can add the one from Windows Update beside
+  the one from the `ssh-server` folder. The installer then compares the ssh
+  configuration with the copy that belongs to the server the `sshd` service
+  runs. `ssh.server remove` removes the one from Windows Update and keeps the
+  other: removing it would delete the `sshd` service too, so SD records the
+  service first and puts it back with every setting it had. If it cannot, it
+  shows the commands to put it back by hand. If Windows wants a restart to
+  finish the removal, SD cannot put the service back afterwards and shows those
+  commands at once.
 - **What ssh does once SD is installed.** SD limits ssh to SD Core users, and
   every ssh session goes straight into SD Core rather than a command prompt,
   so an SD Core account cannot get a shell on the computer. Port forwarding is
