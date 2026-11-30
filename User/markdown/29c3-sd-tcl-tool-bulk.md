@@ -89,8 +89,8 @@ stands**; any edit of the file, the selection or an operation makes it stale.
 
 ### Apply
 
-**A** shows a box with the operations in words and the number of records, and asks for **the file's name,
-typed**. Cancel is what Enter chooses. Then, for each record the dry run found would change:
+**A** shows a box with the operations in words and the number of records. Cancel is what Enter chooses; Run
+is the one step, with no name typed. Then, for each record the dry run found would change:
 
 1. the record is read for update; one that **another session holds locked is skipped and counted**;
 2. if it is **no longer exactly what the dry run read** (someone changed it since, or it is gone), it is skipped
@@ -109,7 +109,7 @@ with no data. After a run the dry run is spent: **R** makes another.
 account directory that the system lets you change: a VOC name pointed at a program file, a dictionary or a file
 elsewhere is refused, and nothing is applied or put back. It holds **the last run only** (a new run replaces it): a header and, for each
 record changed, its id, a digest of what the run wrote and the record as it was. **U** puts the last run back,
-after a box that asks the file's name typed. A record is put back **only if it is still exactly what the run
+after a box (Run is the one step, Cancel what Enter chooses). A record is put back **only if it is still exactly what the run
 wrote**: one changed since, one gone, one another session has locked, is left alone and counted (a locked one can
 be put back by another **U** once it is free). Undo writes one audit line, like a run: `bulk undo file=<file> records=<n>`, with no data.
 

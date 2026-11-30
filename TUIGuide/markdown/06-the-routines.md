@@ -110,8 +110,8 @@ call !tkconfirm(sentence, lines, typed, res, msg, boxtitle, btns)
 |---|---|
 | `sentence` | What is about to be done, exactly as the program will do it. Wrapped at spaces, never altered. |
 | `lines` | The explanation, one line to a field; may be null. |
-| `typed` | Null, or a name the person must type after choosing the first button. |
-| `res` | *Returned*: `run` when the first button was chosen (and the name typed, in either case); `cancel`; `wrong` when the name typed was another. |
+| `typed` | Ignored: give null. It is kept so that a call with seven arguments still works; no name is asked for. |
+| `res` | *Returned*: `run` when the first button was chosen; otherwise `cancel`. |
 | `msg` | *Returned*: null for `run`, otherwise a line for the status line. |
 | `boxtitle` | The title; null is `Run this command?`. |
 | `btns` | Two or three button labels, comma-separated, with `&` letters; null is `&Run,&Cancel`. **The last is Cancel and is the default.** The middle one of three returns `alt`. *(three buttons not used in the examples)* |

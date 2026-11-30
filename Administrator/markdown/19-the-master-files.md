@@ -104,15 +104,14 @@ temporary pointer and judged again with its subfiles, so an item of a dictionary
 the account is refused with its reason before anything is shown. The record is then read with its
 update lock: a record another session holds (someone editing it) is refused, `zz1 in the VOC of ACME
 is locked by user 12 (an editor holds it): it is not deleted`. Otherwise a box titled `Delete this
-record?` names the record, the account and the file's path; `Cancel` is the default, and `Run` asks
-for the record's id to be typed. Only the exact id deletes it; Cancel, Esc or a different id leave
-it where it is (`nothing was run`). The page deletes that one record itself, through the file it
+record?` names the record, the account and the file's path; `Cancel` is the default, and `Run` is
+the one step: no id is typed. Cancel or Esc leave it where it is (`nothing was run`). The page deletes that one record itself, through the file it
 judged, and runs no command. A delete writes one line to the audit trail, for example
 `master delete account=ZE1 kind=voc file=voc id=zzdel1`.
 
 **`D` in the programs view deletes the program and its compiled program.** It goes the same way: the
 program file and the program's own file must lie inside the account, the program is read with its
-update lock, and its id is typed in the box. The compiled program is found by its name, as the
+update lock, and Run in the box deletes them. The compiled program is found by its name, as the
 Built column finds it: the record of the same name, in lower case, in the `.out` file the account's
 VOC names for the program file (`bp.out` for `bp`), or else in the `.out` file beside the program
 file. The same rule holds for it: when that `.out` file, or the compiled program's own file, lies

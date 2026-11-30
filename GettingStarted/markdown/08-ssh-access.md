@@ -166,7 +166,7 @@ create.account user fred ssh ssh-key-on
 Opening it means that whoever holds a private key for that user signs in without the
 password, and nothing in SD can tell who holds a copy; leaving it off is the tighter choice.
 The gate pages show where each account stands: the administrator's gate matrix has a column
-for it (turning it on asks for the account's name to be typed), and every account's own
+for it (turning it on is Run in a box that says it reaches beyond SD), and every account's own
 *What this account may do* page shows its own state.
 
 * **Not everyone is affected.** Only a Windows user SD made. The user who ran the installer,

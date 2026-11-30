@@ -224,7 +224,7 @@ the form, as `!tkclose` on every way out of the page.
 
 `!tkconfirm` shows a sentence and its explanation and asks. Its seven arguments:
 the sentence, shown wrapped at spaces and never altered; the explanation, one line
-to a field; a name the person must type as a second step (null here); `res` and
+to a field; a third argument that is ignored (give null); `res` and
 `msg`, returned; the title of the box; and the buttons. Null title is
 `Run this command?` and null buttons are `&Run,&Cancel`; this program, which writes
 a record rather than run a command, gives `Write this record?` and `&Write,&Cancel`:
@@ -247,12 +247,9 @@ and `msg` = `nothing was run`; the record was not written (`ct notes phone` then
 **The box runs nothing and writes nothing**: the program's own `write` statement,
 after `res` is `run`, wrote the record, and `ct notes phone` then showed it.
 
-**A name to type.** For something that cannot be undone, give the name the person
-must type as the third argument. In a box with the sentence
-`delete notes phone` and the name `phone`, **r** opened a second box,
-`type phone to run it`. `phon` returned `res` = `wrong` and `msg` =
-`nothing was run: what was typed is not phone`; `phone` returned `run`; Esc in the
-first box returned `cancel`.
+**The first button is the one step.** No name is typed after it, even for
+something that cannot be undone: the box shows exactly what will be done, and
+Enter alone chooses Cancel. Esc returns `cancel` as well.
 
 ## The output pane
 

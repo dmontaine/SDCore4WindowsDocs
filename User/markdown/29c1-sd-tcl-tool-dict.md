@@ -44,7 +44,7 @@ and whether it has been compiled, and the record as it is stored.
 | Up, Down, PgUp, PgDn, Home, End | move the cursor |
 | **N** | make an item: asks the id, then hands the terminal to the [IDE](24a-sd-tcl-find-program-dictionaries-and-the-ide.html) on a new item, shown as the dictionary form |
 | **E** | edit the item in the [IDE](24a-sd-tcl-find-program-dictionaries-and-the-ide.html) (`ide dict file item`): the terminal is handed to the IDE, and leaving it brings the page back at the same item |
-| **D** | delete the item (`delete dict file item`) after a box, with the item's id typed |
+| **D** | delete the item (`delete dict file item`) after a box |
 | **C** | compile an I item (`compile.dict file item`) after a box |
 | **T** | try the item on a record of the file: asks the record's id and shows the value the query processor would compute for it, and the same value as a query prints it |
 | **I** or F6 | the indices pane |
@@ -84,7 +84,7 @@ finds nothing, and the box under the list says so.
 |---|---|
 | **N** | make an index: pick an item of the dictionary from a list; `create.index file item` defines the index and then `build.index file item` builds it |
 | **B** | build the index under the cursor again from the records (`build.index file index`) |
-| **D** | delete it (`delete.index file index`) after a box, with its name typed |
+| **D** | delete it (`delete.index file index`) after a box |
 | **L** | list it in full (`list.index file index detail`): the terminal is handed to the verb, which prints its report; Enter brings the page back |
 | **I**, F6 or Esc | back to the items pane (F6 goes to the AI line first when the AI is on for your account) |
 
@@ -93,8 +93,8 @@ B builds one that is left over. Building and deleting need the file to themselve
 file open the verb says so and nothing changes. The page itself keeps no file open while it waits.
 
 **Every change goes through a box.** The box shows the exact command and says what it does, with *Run* and
-*Cancel*; **Cancel is the one Enter chooses**, so a stray Enter runs nothing. Deleting an item and deleting an
-index then ask for the id or name, **typed**; a wrong one does nothing. The commands are the ordinary verbs, so
+*Cancel*; **Cancel is the one Enter chooses**, so a stray Enter runs nothing. **Run is the one step**, for
+deleting an item or an index too: no id or name is typed after it. The commands are the ordinary verbs, so
 their checks are the checks, and what the verb says is what the status line shows.
 
 **Gates.** Writing a dictionary needs the **`dict-edit`** gate: without it the page's own write (N), the IDE's save

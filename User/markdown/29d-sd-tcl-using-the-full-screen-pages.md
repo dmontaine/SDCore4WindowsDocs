@@ -104,8 +104,8 @@ A page never changes anything without asking first.
 - **Before a command runs**, a box titled *Run this command?* shows **the exact command** - the same one you could have
   typed at the prompt. **Cancel is the button Enter chooses**, so a stray Enter runs nothing; press **r** or click **Run**
   to run it.
-- **Something that cannot be undone, or that reaches beyond SD**, also asks you to **type a name** (the file, the
-  account, the record) before Run takes effect.
+- **Run is the one step**, even for something that cannot be undone or that reaches beyond SD: no name is typed after
+  it. Esc cancels.
 - **A change a page makes itself** (a record it writes or deletes) says what it is about to do: *Write this record?*,
   *Delete this record?*.
 - **A refusal** is the command's own refusal, shown in the output pane. A page adds no access: a gate that is off for
@@ -122,7 +122,7 @@ status line which field is wrong and why; nothing is saved until the page's own 
 Where a page asks you to pick a file, a record or a saved query, it opens a **pick list**: a window with a heading row and
 columns. **Type to narrow the list**, move with the arrow keys, **Enter** takes the row and **Esc** closes the list
 taking nothing. A list that can delete (tool.query's saved queries, for example) deletes the chosen row with **Del**, after
-you type its name to confirm.
+a box that asks first.
 
 ## The AI line
 

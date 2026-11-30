@@ -95,12 +95,12 @@ An administrator-only full-screen page (140 columns by 43 lines at least; it is 
 
 | Key | In the Provider box | In the Accounts box |
 |---|---|---|
-| Enter or space | check the provider under the cursor (you type its name to confirm), or uncheck the one in use | turn the account's gate on (you type the account's name) or off |
+| Enter or space | check the provider under the cursor (after a box), or uncheck the one in use | turn the account's gate on (after a box) or off |
 | S | the setup dialog for the provider under the cursor: the key and the model, the model chosen from the provider's own list (below) | |
 | X | remove the key | |
 | C | fill in Custom | |
 | D | remove the Custom connection (the helper refuses while it is in use) | |
-| A | the file of certificate authorities (you type `ca` to confirm) | |
+| A | the file of certificate authorities (after a box) | |
 | L | change a limit | |
 | T | the standing text, in a box with an editor | the same |
 | F6, Shift-F6, Left, Right | change box (F6 goes on to the AI line when the AI is on for this account) | change box |

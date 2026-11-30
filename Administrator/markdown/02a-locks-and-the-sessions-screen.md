@@ -193,7 +193,7 @@ plain sentences and shows the exact command its key would run.
 |---|---|
 | arrows, Page Up, Page Down, Home, End, a click | move in the list that has the focus |
 | F6, Shift-F6 | change to the other list (and to the AI line, when the AI is on for the account) |
-| L (sessions) | `logout` the selected session; the user number is typed again to confirm. For a session whose process is gone the entry is cleared and its locks are released |
+| L (sessions) | `logout` the selected session, after a box (Run is the one step; the user number is not typed). For a session whose process is gone the entry is cleared and its locks are released |
 | U (locks) | `unlock` the selected lock; the holder is not told |
 | I | `inhibit.login on` when logins are allowed, `off` when they are inhibited |
 | / | go to the next row of the list that has the focus that holds a text you type (a user number, a name, a record id; any case; round to the top) |

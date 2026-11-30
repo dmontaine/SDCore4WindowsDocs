@@ -90,8 +90,8 @@ create.account user fred ssh ssh-key-on
 It signs in with its password, and only if the account's ssh route is on. `ssh-key-on` lets
 that one account sign in with a key as well as with its password; `ssh-key-off` takes it
 back; `create.account user` *name* `ssh-key-on` makes the account with it on. `ssh-key-on` does not give the ssh route: the account still needs `ssh` or
-`both`. The gate matrix (`tool.gates`) has a column for it, turning it ON there asks you to
-type the account's name, and each account's own gate page shows its state, as `own` for a user
+`both`. The gate matrix (`tool.gates`) has a column for it, turning it ON there is Run in a box
+that says it reaches beyond SD, and each account's own gate page shows its state, as `own` for a user
 SD did not make. After the word SD says `Account fred may sign in over ssh with a key: yes` (or
 `no`). Only SDSYS may use the words. The word is audited as `modify.account ssh-key-on account=fred`, and the audit line of a
 `create.account` that used it ends `gates=` with `ssh-key-on` among the words.

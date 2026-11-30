@@ -150,7 +150,7 @@ Each shows its command and what it does in a box answered Run or Cancel, **and C
 chooses**. The page runs those four commands and no other, through the routine all the toolkit pages
 use; the verbs ask for the administrator again and write their own audit lines. **A restore replaces
 every account the archive holds** with the account of the same name, so its box lists them, from the
-manifest, and wants the word `restore` typed (in either case). The verb's own
+manifest; Run in the box is the one step, with no word typed. The verb's own
 question (Enter is No) cannot be answered through a page, so the page gives `no.query` after its box
 has asked; it does not give it any other way. **A restore that would have to make an account is
 refused by the page**: a new user account asks for a password, and that question cannot be answered

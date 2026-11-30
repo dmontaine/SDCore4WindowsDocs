@@ -110,8 +110,8 @@ open. The line between the boxes shows the **gates your session holds** (`voc-ed
 | Ctrl-Q | leave |
 
 **Every change goes through a box.** The box shows the exact command, says what it does, and has two
-buttons, *Run* and *Cancel*; **Cancel is the one Enter chooses**, so a stray Enter runs nothing. *Clear* and
-*Delete* then ask for **the file's name, typed**; a wrong name does nothing. The command is the ordinary
+buttons, *Run* and *Cancel*; **Cancel is the one Enter chooses**, so a stray Enter runs nothing. **Run is the
+one step**, for *Clear* and *Delete* too: no name is typed after it. The command is the ordinary
 verb, so its own checks are the checks: a file open in another session cannot be cleared or deleted, and
 what the verb says is what the status line shows.
 
@@ -158,7 +158,7 @@ the **gates your session holds**, as `tool.files` does.
 |---|---|
 | Up, Down, PgUp, PgDn, Home, End | move the cursor |
 | **E** | edit the entry in the [IDE](24a-sd-tcl-find-program-dictionaries-and-the-ide.html) (`ide voc name`): the terminal is handed to the IDE, and leaving it brings the page back at the same entry |
-| **D** | delete the entry (`delete voc name`) after a box that shows the command, with the id typed |
+| **D** | delete the entry (`delete voc name`) after a box that shows the command |
 | **T** | choose the type shown: all, verbs, files, pointers, paragraphs and sentences, other |
 | **S** | choose the state shown: all, only the entries that differ from the shipped VOC, only broken pointers |
 | **/** | show only the ids that hold some text |
