@@ -130,6 +130,7 @@ machine's clock and every other session are untouched.
 remote.api on | local | off
 remote.ssh on | off
 remote.sdsys on | off
+remote.sdsys ssh on | off
 remote.sdsys api on <address ...> | off
 ssh.server ...
 append.sd.path ...
@@ -139,8 +140,10 @@ These set up the machine's own remote-access surface rather than any
 one account's — see [ssh access](08-ssh-access.html) and
 [API access](09-api-access.html) for what each one does. **`remote.sdsys` opens
 or shuts SDSYS's own remote doors, and both are shut as delivered.** `remote.sdsys on`
-opens remote administration through the separate account SDRADMIN, and
+(or `remote.sdsys ssh on`, the same door by name) opens remote administration through
+the separate account SDRADMIN, who signs in over ssh as `sdradmin`, and
 `remote.sdsys api on` *address* opens SDSYS's own API login to the computers named.
+With no keyword `remote.sdsys` reports both doors, and `remote.sdsys ssh` the ssh door.
 Opening either means that nothing but a password then stands between those
 computers and the administrator. The Administrator set's chapters on remote
 administration say what each risks.
