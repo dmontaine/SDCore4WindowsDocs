@@ -50,14 +50,15 @@ boxes on one page.
 
 The boxes appear only on a **first** install. An upgrade shows no tasks page at
 all: the machine already carries the answers, and every one of these settings
-has a command that changes it afterwards. The one exception is Python (see
-*4. Python*), which an upgrade asks about on a page of its own.
+has a command that changes it afterwards. Python is not asked about at all (see
+*4. Python*).
 
-### 1. System integration
+### 1. The system PATH (no box)
 
-| | Default |
-|---|---|
-| Add SD Core to the system PATH, so `sd` runs from any directory | **ticked** |
+**Every first install puts SD Core on the system PATH**, so `sd` runs from any
+directory. There is no box. The one exception is a reinstall after an uninstall
+that kept the database, where SD's folder had been taken off the PATH: it stays
+off (see *Upgrading and uninstalling*). An upgrade leaves the PATH as it is.
 
 Changed afterwards with `append.sd.path on` or `off`.
 
@@ -75,17 +76,16 @@ What you see depends on what the machine already has:
 | Machine | Boxes | Defaults |
 |---|---|---|
 | No ssh server | *Install the OpenSSH server*, and indented under it *Let other computers connect* | both unticked |
-| Server present, firewall shut | *Let other computers connect* | unticked |
-| Server present, firewall open | *Let other computers connect* | **ticked** |
+| Server already installed | *Let other computers connect* | unticked |
 
-The second box is a child of the first, so Windows grays it out until the
-parent is ticked. You cannot ask for remote ssh access without an ssh server.
+The second box of the first row is a child of the first, so Windows grays it out
+until the parent is ticked. You cannot ask for remote ssh access without an ssh
+server.
 
-The last row matters on a machine that already uses ssh: the box shows the
-**current** firewall scope, so leaving it alone changes nothing in either
-direction. `OpenSSH-Server-In-TCP` is Windows' own shared rule and not SD's, so
-defaulting it to unticked and applying that would silently loopback-lock the
-ssh a site already relies on.
+**An ssh server that was already installed is left exactly as it was** unless you
+tick its box: the installer does not change who may reach it, whether its
+firewall rule (`OpenSSH-Server-In-TCP`, Windows' own shared rule) was open to the
+network or not. Ticking the box opens it to other computers on your network.
 
 When the `ssh-server` folder was beside the installer, the installer keeps a copy
 of Microsoft's OpenSSH installer (about 6.5 MB) in the SD folder, whether or not
@@ -111,23 +111,15 @@ is no existing configuration file to read the answer from.
 
 Changed afterwards with `remote.api on`, `local` or `off`.
 
-### 4. Python
-
-| | Default |
-|---|---|
-| Install Python for all users | **unticked** |
+### 4. Python (no box)
 
 **Python is needed only for SD BASIC's `PY_` functions.** The release zip
 carries python.org's own Python installer in its `python\` folder, so nothing
-is downloaded. The box appears only when that folder is beside the installer
-and the machine has no all-users Python 3.13 or later already. Ticked, it
-installs Python for every user of the computer and adds it to the system PATH.
-
-**An upgrade asks the same question** on a page of its own, because it shows no
-tasks page. That page appears only when the `python\` folder is beside the
-installer and no all-users Python 3.13 or later is registered; the box is
-**unticked**. An upgrade from a release that had no Python support is therefore
-asked once. A silent upgrade shows no page and asks nothing.
+is downloaded. **Whenever that folder is beside the installer and the machine
+has no all-users Python 3.13 or later, the install or upgrade installs Python**
+for every user of the computer and adds it to the system PATH. There is no box
+and no question. A machine that already has Python 3.13 or later is left as it
+is.
 
 Python is a separate product with its own entry in *Apps*; uninstalling SD Core
 leaves it in place.

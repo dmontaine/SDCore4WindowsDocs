@@ -46,8 +46,8 @@ executable** or into `C:\Windows\System32`. Those are the two supported routes
 and either works.
 
 > **`C:\Program Files\SD\usr\bin` is normally on the system PATH**, because the
-> installer offers to put it there — the *"Add SD Core to the system PATH"*
-> task, which is ticked unless you untick it, and it is what makes `sd` run from
+> installer puts it there on every first install (`append.sd.path off` takes it
+> off), and it is what makes `sd` run from
 > any directory. **Both client DLLs live in that directory too**, so an
 > application may find one without your having copied anything. That is
 > convenient, and it is not the same as choosing which copy it loads: PATH order

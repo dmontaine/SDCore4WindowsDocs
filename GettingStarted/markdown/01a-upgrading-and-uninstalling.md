@@ -192,12 +192,12 @@ opened again, the closing page says so at the top, in bold red, with the exact
 steps**: sign in to Windows as SDSYS, start SD Core and, at the colon prompt, type
 `remote.sdsys on`.
 
-**The PATH box of a reinstall starts as you had it.** Every uninstall takes SD's
+**The PATH of a reinstall is as you had it.** Every uninstall takes SD's
 program folder off the system PATH. When the folder was not on the PATH, the
 uninstaller notes that in the same registry key as the API's note (value `Path`,
-the word `off`), and the reinstall shows the "Add SD Core to the system PATH" box
-cleared instead of ticked. The box is still there to change. A folder that was on
-the PATH leaves no note, and the box is ticked as on a new machine. The install
+the word `off`), and the reinstall leaves SD off the PATH; `append.sd.path on`
+puts it back. A folder that was on the PATH leaves no note, and the reinstall puts
+it on the PATH as on a new machine. The install
 removes the note, and so does an uninstall that leaves no database.
 
 **The uninstaller does not remove OpenSSH.** It may predate SD or be in use by
