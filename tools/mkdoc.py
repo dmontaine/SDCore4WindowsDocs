@@ -826,7 +826,7 @@ def main():
                     metavar='PATH', help='.md files, or directories of them')
     ap.add_argument('--out', required=True, metavar='DIR')
     ap.add_argument('--product', default='SD Core for Windows')
-    ap.add_argument('--version', default='W1.0-0')
+    ap.add_argument('--version', default='WC2.0-0')
     args = ap.parse_args()
 
     sources = []

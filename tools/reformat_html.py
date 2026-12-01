@@ -517,7 +517,7 @@ def reformat_content_page(content, set_index_href="index.html"):
     # Extract masthead.  The regex stops at the inner header-row </div>, so
     # re-close the outer .masthead div when the capture is unbalanced.
     masthead_match = re.search(r'(<div class="masthead">.*?</div>)', content, re.DOTALL)
-    masthead_html = masthead_match.group(0) if masthead_match else '<div class="masthead"><div><strong>SD Core for Windows</strong><span>W1.0-0</span></div></div>'
+    masthead_html = masthead_match.group(0) if masthead_match else '<div class="masthead"><div><strong>SD Core for Windows</strong><span>WC2.0-0</span></div></div>'
     if masthead_html.count('<div') > masthead_html.count('</div>'):
         masthead_html += '</div>'
 
@@ -615,7 +615,7 @@ def reformat_index_page(content, page_class="setindex"):
     # Find masthead.  The regex stops at the inner header-row </div>, so
     # re-close the outer .masthead div when the capture is unbalanced.
     masthead_match = re.search(r'(<div class="masthead">.*?</div>)', content, re.DOTALL)
-    masthead_html = masthead_match.group(0) if masthead_match else '<div class="masthead"><div><strong>SD Core for Windows</strong><span>W1.0-0</span></div></div>'
+    masthead_html = masthead_match.group(0) if masthead_match else '<div class="masthead"><div><strong>SD Core for Windows</strong><span>WC2.0-0</span></div></div>'
     if masthead_html.count('<div') > masthead_html.count('</div>'):
         masthead_html += '</div>'
 

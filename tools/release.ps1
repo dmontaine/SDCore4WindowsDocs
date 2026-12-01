@@ -3,7 +3,7 @@
     deliverable with a checksum.
 
     command line:
-        tools\release.ps1 [-Set GettingStarted] [-Version W1.0-0] [-OutDir <dir>]
+        tools\release.ps1 [-Set GettingStarted] [-Version WC2.0-0] [-OutDir <dir>]
                           [-Force] [-NoZip]
 
     WHY THIS EXISTS, and it is not the ten minutes it saves.  Moving the
@@ -27,7 +27,7 @@
 [CmdletBinding()]
 param(
     [string]$Set     = 'GettingStarted',
-    [string]$Version = 'W1.0-0',
+    [string]$Version = 'WC2.0-0',
     [string]$OutDir,
     [switch]$Force,
     [switch]$NoZip

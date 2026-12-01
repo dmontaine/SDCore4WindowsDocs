@@ -38,7 +38,7 @@ import mkdoc
 
 DOCS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRODUCT = "SD Core for Windows"
-VERSION = "W1.0-0"
+VERSION = "WC2.0-0"
 
 # ── Set definitions ──────────────────────────────────────────
 

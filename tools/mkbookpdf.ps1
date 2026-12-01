@@ -33,7 +33,7 @@
 param(
     [Parameter(Mandatory = $true)] [string] $In,
     [Parameter(Mandatory = $true)] [string] $Out,
-    [string] $FooterText = 'SD Core for Windows W1.0-0',
+    [string] $FooterText = 'SD Core for Windows WC2.0-0',
     [int]    $TimeoutSec = 180
 )
 
