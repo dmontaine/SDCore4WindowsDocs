@@ -77,6 +77,17 @@ The server accepts API connections on any network interface, unless
 `remote.api local` has limited it to `127.0.0.1` (`APILOCAL=1` in `sd.conf`),
 in which case only this computer can connect.
 
+**The API listens on IPv4 only.** Both `127.0.0.1:4247` and `0.0.0.0:4247` are
+IPv4 addresses, so a client connects to the server's IPv4 address (or a name
+that resolves to one); an IPv6 address is refused by Windows before SD sees it.
+ssh on port 22 is the computer's own server and takes IPv6 as well.
+
+**`remote.api on` lets the connection in at this computer only.** A router's
+port forward, a cloud provider's firewall, or a firewall other than Windows
+Firewall can still stop it, and SD does not see them; test from another network
+before you rely on it (2.0-1). *Remote access and the machine* in the
+Administrator set has the list.
+
 **If you tunnel, stop.** `ssh -L 4247:127.0.0.1:4247 user@host` still works
 but is no longer what the design expects. Point the
 client straight at port 4247 on the server.

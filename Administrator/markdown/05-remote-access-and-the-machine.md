@@ -182,6 +182,15 @@ narrowed. **On such a server, a network type on which Windows Firewall does not
 filter (firewall off for it, or incoming allowed by default) still lets other
 computers reach ssh after `off`**; `remote.ssh` with no word says so.
 
+**`on` checks that the server really listens for other computers** (2.0-1). If
+the server's own `sshd_config` (`C:\ProgramData\ssh\sshd_config`) holds a
+`ListenAddress` line that keeps it on this computer only, `on` still opens the
+firewall rule but says *Remote ssh access is NOT on* and names the file, and the
+installer's closing page says *ssh access for other computers is NOT ENABLED*.
+SD does not change that file for a server it did not install: remove the line,
+restart the server (`Restart-Service sshd` in an elevated PowerShell), then run
+`remote.ssh on` again.
+
 If there is no ssh server, the verb says so and points at `ssh.server install`
 rather than reporting a state it cannot have.
 
@@ -295,6 +304,25 @@ when it keeps `sd.conf` with the API on, the next install puts the API rule back
 on the same types (if they could not be read, on every type, and the closing
 page says so). **Only `remote.ssh on` or `remote.api on`, or ticking the installer's
 box again, opens every type of network again.**
+
+**"ON" means this computer lets the connection in; it says nothing of the
+networks in between** (2.0-1). `remote.ssh` and `remote.api` read this computer's
+listener and its Windows Firewall rules, and nothing else. For an administrator
+who travels, or a remote worker outside the building, other things can still
+stop the connection, and SD neither sees nor changes them:
+
+- a router between the internet and this computer forwards nothing until a
+  port forward for 22 or 4247 is set on it (and its address may change unless
+  the provider fixes it);
+- a cloud server has its provider's firewall (a security group or network
+  firewall) in front of it, which must allow the port as well;
+- a firewall other than Windows Firewall (part of a security suite, say) is not
+  read: SD reports ON whatever it does. Allow the port there yourself.
+
+Test from outside before you rely on it: `ssh <user>@<address>` from another
+network, or a client's login to port 4247. Opening a port to the internet
+exposes the login to everyone who finds it; prefer a VPN, or a rule limited to
+your own addresses.
 
 ## append.sd.path
 

@@ -86,7 +86,10 @@ server.
 tick its box: the installer does not change who may reach it, whether its
 firewall rule (`OpenSSH-Server-In-TCP`, Windows' own shared rule) was open to the
 network or not. Ticking the box opens it to other computers, on every type of
-network.
+network. If that server's own `sshd_config` keeps it listening on this computer
+only, the closing page says *ssh access for other computers is NOT ENABLED* and
+what to change (2.0-1); see *Remote access and the machine* in the Administrator
+set.
 
 **A server the installer adds, with its *Let other computers connect* box left
 unticked, is local in fact:** its firewall rule admits this computer only, and
