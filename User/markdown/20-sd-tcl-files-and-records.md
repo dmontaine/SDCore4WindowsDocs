@@ -65,7 +65,10 @@ clear.file {dict|data} file
 ```
 
 `delete.file` removes the file and its VOC record. **`force` is needed if the
-file is not empty.** `clear.file` empties a file and keeps it, along with its
+file is not empty.** **An account's own files cannot be deleted** (2.0-1): `VOC`,
+`BP`, `BP.OUT`, `$HOLD` and `$SAVEDLISTS`, data or dictionary, under those names or
+any other VOC name that points at them, are refused (*Cannot delete ... the
+account needs it*); they go only when the account is deleted (`delete.account`). `clear.file` empties a file and keeps it, along with its
 dictionary, its indexes and its `creating.seqkey` counter (the next sequential id carries on; this is
 SD's behavior, and `configure.file` *file* `next 1` starts it again).
 
