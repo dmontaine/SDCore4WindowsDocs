@@ -151,6 +151,17 @@ Every reason, warning and caveat that used to appear on them is here.
   Windows asks you to confirm at the UAC prompt: do it at the machine,
   because over a remote-control tool that cannot display it the screen
   freezes instead. The new account then signs in with `ssh <name>@localhost`.
+- **What an earlier ssh server left** (2.0-1). The installation check reports
+  three things SD Core neither made nor removes:
+  - a default shell set for the ssh server (`HKLM\SOFTWARE\OpenSSH`,
+    `DefaultShell`), as information: SD Core's own ssh sign-in does not use it,
+    and other ssh sign-ins on this computer do;
+  - another firewall rule that lets computers reach port 22, as a problem: who
+    may reach ssh is then wider than SD Core's setting, until that rule is
+    disabled or removed;
+  - two OpenSSH servers (Windows' own in `System32` and the installed one in
+    `Program Files`), with the one the ssh service runs. Remote administration
+    works with either.
 - **After a reinstall over a kept database**, the Windows groups that decide
   who may reach SD were recreated: the ssh-only confinement is restored from
   the account register, ssh is restored for every member of `sdusers` (including

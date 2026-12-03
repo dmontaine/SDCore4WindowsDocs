@@ -192,8 +192,8 @@ again; **F1**, `?` or a click on the `[?]` explains the page; **Ctrl-Q** leaves.
   session may do; it writes no file, runs no command and leaves no audit line. Only the
   administrator changes a gate, with `modify.account`.
 * **It reports what the session holds, not what the register says now.** `sh`, `os`, `sd`,
-  `net` and the shared account were loaded when you entered this account, and `voc`, `bp`
-  and `dict` when you signed on (`logto` does not reload them): after the administrator
+  `net`, the shared account, `voc`, `bp` and `dict` were loaded when you entered this account
+  (at sign-on or by `logto`): after the administrator
   changes one, sign off and on again to see it. The route gates (and `ssh-key`) are membership of a Windows
   group by your **login name**, read from the system each time (F5 shows a change).
 * **Every account starts with every gate off, except the right to read the shared

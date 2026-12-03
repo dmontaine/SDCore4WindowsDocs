@@ -179,9 +179,43 @@ A VOC record named `MASTER.LOGIN` in the SDSYS account, if it is a paragraph (it
 line is `PA`), is run **once by every new session, before the account's own `LOGIN`
 paragraph**: an interactive session, a phantom, and an **API session**, which runs it
 when it first enters an account. Entering another account with `logto` runs the new
-account's `LOGIN` only, **except when you are the administrator: a `logto` made in an administrator session runs no `LOGIN` paragraph and does not open the home screen, so you land at the prompt and none of the account's own start-up code runs in your session** (the session keeps its Windows administrator rights, and SD says so at the prompt); `logto sdsys` is refused (SDSYS is reached only by signing in to Windows as `sdsys`). There is none unless you write one, so nothing runs by default; a session shows what it is by `@tty` (`apisrvr` for the API). It runs in the
+account's `LOGIN` only, **except when you are the administrator: a `logto` made in an administrator session runs no `LOGIN` paragraph and does not open the home screen, so you land at the prompt and none of the account's own start-up code runs in your session** (the session keeps its Windows administrator rights, and SD says so at the prompt); `logto sdsys` then brings the same session back to SDSYS (2.0-1; a session that did not sign in as `sdsys` is refused it). See *The administrator's `logto`*, below, for what the session may do while it is in the account. There is none unless you write one, so nothing runs by default; a session shows what it is by `@tty` (`apisrvr` for the API). It runs in the
 account just entered, **under that account's own switches**: it can do no more there
 than the account's users can.
+
+## The administrator's `logto`
+
+`logto` is how SDSYS looks at an account **as its users see it** (2.0-1). After `logto acme`
+the session is exactly the account `acme`:
+
+- its switches and its three edit switches (`voc`, `bp`, `dict`) are `acme`'s;
+- the administrator's rights are off: the administrator's commands and pages are refused there,
+  and the edit switches are not passed by being the administrator;
+- `sh` and `os.execute` stay off, even when `acme` has them on. Your session is still SDSYS's
+  elevated Windows process, which can reach every account, so a shell would carry that reach into
+  the account's own code. To test a program that runs operating system commands, use
+  `run.in acme run bp prog`: it runs the program as the account's own Windows user.
+
+You can list, read and run what needs no shell. Changes to the account are made from SDSYS: on the
+master files page (`tool.entries`), with `run.in`, and with `copy.to.account`. What SDSYS makes in
+a user account belongs to that account's own Windows user; in a group account it stays SDSYS's,
+and the group's access to it is the account directory's.
+
+**From there, `logto` into another account, or back with `logto sdsys`, typed at the command
+prompt.** `logto sdsys` brings the administrator's rights back. While you are in another account,
+a `logto` run by a program, a paragraph or a menu is refused: *Away from SDSYS, logto is accepted
+only when typed at the command prompt*. A program the account's user wrote can therefore never
+take your session back to SDSYS, or on into a third account. The account's `ON.LOGTO` paragraph
+does not run when you leave it, and its `LOGIN` paragraph does not run when you enter it.
+
+A phantom started while you are in the account runs there with the account's switches, less `sh`
+and `os.execute`, and without the administrator's rights. Over the API, `SDLogto` behaves the same
+way: only a session that signed in as SDSYS enters `sdsys`, and the administrator's rights are on
+in SDSYS only.
+
+A person who is not the administrator and uses `logto` into an account they may enter also gets
+that account's switches, the edit switches included. A member of a group account has the group
+account's switches there, the same for every member.
 
 ## What is locked: `list.readu`
 

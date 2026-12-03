@@ -72,12 +72,14 @@ or cataloged by an account that has bp.edit"), because compiling is how a
 source becomes code that runs: otherwise source could be copied into any file
 and compiled there.
 
-**`logto` does not change them.** The switches are those of the account the
-person **signed on** to (over the API, the account first entered). A person
-with a switch on keeps it in another account; a person without it does not
-gain it there. A change takes effect the next time the person signs on. Unlike
-`sh-on`, `os-on` and `sd-on`, the three edit switches are read at sign-on
-only, not again at `logto`.
+**They follow the account you are in** (2.0-1). The switches are read when you
+sign on and again at every `logto` (over the API, at every account entered):
+after `logto` the session has exactly the entered account's switches, as for
+`sh-on`, `os-on` and `sd-on`. A member of a group account therefore has the
+group account's edit switches there. When SDSYS uses `logto` to enter another
+account, it has that account's edit switches too, and none of its own rights.
+A change made with `modify.account` takes effect the next time the account is
+entered.
 
 **What is not stopped.** What SD writes as a side effect of an ordinary
 command — a new pointer made by `create.file`, a new saved sentence, a

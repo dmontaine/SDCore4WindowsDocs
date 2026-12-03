@@ -152,6 +152,63 @@ as `C` shows it and nothing is debugged; otherwise the terminal goes to the debu
 ends the page asks you to press Enter and comes back on the same program. The page writes `master
 debug account=ze1 file=bp id=prog`.
 
+## Copying a record to another account: `T` and `copy.to.account`
+
+**`T` copies the record under the cursor into another account** (2.0-1). The record may be a VOC
+entry, a dictionary item or a program. It goes into the file of the same name in that account:
+`bp` to `bp`, the VOC to the VOC, `dict cust` to `dict cust`.
+
+1. Press `T`. A list of the registered accounts appears; pick the target. Nothing is typed.
+2. One box shows the command the page will run, for example `copy.to.account ze1 bp prog ze2`. For
+   a VOC entry it also shows the record's first lines, and it says whether the target already has
+   a record of that id.
+3. Choose **Run**, or **Cancel**, which is the default.
+
+**An existing record is never replaced silently.** When the target already has the record, the
+box offers **Replace** in place of Run, and the command ends in `replace`. The record as it was is
+kept first in the page's undo file, as the global change keeps its records, so **`U`** puts it
+back.
+
+**A program is compiled in the target account** through `run.in`, and the page says whether it
+compiled. When it does not, the page shows what the compiler said. It is not cataloged:
+catalog it in that account with `run.in` when it needs a catalog entry.
+
+**The pointer rule holds here too:**
+
+- both files must lie inside their accounts;
+- a VOC entry that is a file pointer leading outside the target account is refused, with the
+  reason;
+- a Q pointer into a third account is refused the same way.
+
+Nothing is ever copied into SDSYS. The audit line is `master copy account=ze1 to=ze2 file=bp id=prog
+result=written` (`replaced`, `refused` or `failed`, with `reason=` for the last two).
+
+The same copy can be typed, or run from a script, in SDSYS:
+
+```
+copy.to.account ze1 bp prog ze2
+copy.to.account ze1 voc menu.main ze2 replace
+copy.to.account ze1 dict cust total ze2
+copy.to.account sdsys bp prog ze2
+```
+
+The last form copies a program you have written and tested in SDSYS out to the account that runs
+it.
+
+## What SDSYS makes in an account belongs to the account
+
+When SDSYS writes a file into another account, the file is given to that account (2.0-1):
+
+- in a **user account**, its owner becomes the account's own Windows user; the account's group
+  reaches it through the account directory's permissions, as it reaches everything there;
+- in a **group account**, its owner stays SDSYS, and the account's group reaches it the same way.
+
+This happens for a program that `E`, `N` or `G` writes, for a copy made with `T` or
+`copy.to.account`, for what `run.in` makes in the account, and for a file `create.file` makes there
+from SDSYS. When you come back with `logto sdsys`, anything your session made in a user account it
+had entered with `logto` is handed over the same way. The account's users can therefore read,
+change (as their edit gates allow), compile and run everything the administrator put there.
+
 ## Continued in
 
 [The Master Files: Global Changes](19a-the-master-files-global-change.html) —
