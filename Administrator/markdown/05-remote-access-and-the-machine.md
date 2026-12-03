@@ -162,16 +162,25 @@ remote.ssh {on | off}
 
 | | |
 |---|---|
-| `on` | other computers on the network may connect over ssh |
+| `on` | other computers may connect over ssh, on every type of network |
 | `off` | only this computer may connect |
 
 It takes effect at once, needs no restart, and disconnects nobody.
 
-**`off` does not stop the server.** It scopes the Windows firewall rule
-`OpenSSH-Server-In-TCP` rather than disabling it, and that distinction is
-load-bearing: disabling the rule would also break `ssh localhost`, which is how
-an SD account signs in at this keyboard. To remove the server itself, use
-`ssh.server remove`.
+**`off` does not stop the server.** It scopes the OpenSSH server's inbound
+firewall rule to `127.0.0.1` rather than disabling it — every such rule:
+`OpenSSH-Server-In-TCP`, and any displayed as `OpenSSH SSH Server ...` — and that
+distinction is load-bearing: disabling the rule would also break `ssh localhost`,
+which is how an SD account signs in at this keyboard. To remove the server
+itself, use `ssh.server remove`.
+
+**When the SD installer installed the ssh server, `off` also makes it listen on
+this computer only** (`127.0.0.1` and `::1`, a block SD writes in `sshd_config`),
+and `on` takes that block out. A server that was already there, or one added
+later with `ssh.server install`, is not reconfigured: only its firewall rule is
+narrowed. **On such a server, a network type on which Windows Firewall does not
+filter (firewall off for it, or incoming allowed by default) still lets other
+computers reach ssh after `off`**; `remote.ssh` with no word says so.
 
 If there is no ssh server, the verb says so and points at `ssh.server install`
 rather than reporting a state it cannot have.
@@ -184,7 +193,7 @@ remote.api {on | local | off}
 
 | | |
 |---|---|
-| `on` | SD listens on port 4247 on every address and other computers may connect |
+| `on` | SD listens on port 4247 on every address and other computers may connect, on every type of network |
 | `local` | SD listens on `127.0.0.1:4247` only, and only this computer may connect |
 | `off` | SD opens no API socket at all |
 
@@ -234,6 +243,58 @@ Disable-NetFirewallRule -Name "<name>"
 
 Doing so opens the API port to every computer the network lets reach this one,
 subject to SD's own rule and SD's sign-in.
+
+## Every network, and how to close some again
+
+**SD opens its port on every network.** When ssh or the API is turned on for
+other computers (by the installer's box, `remote.ssh on` or `remote.api on`), SD
+sets the firewall rule to any address and to every type of network Windows
+knows — Domain, Private and Public (the rule's Profile is `Any`) — so a remote
+worker or a travelling administrator reaches SD whatever Windows calls the
+network the computer is on. The rules are the OpenSSH server's own for port 22
+(see `remote.ssh` above) and SD's own `SD-API-In-TCP` for port 4247.
+
+**Security suggestion: close the port on networks that should not reach it.**
+If a type of network should not reach SD (Public, for a laptop on hotel or airport
+networks, say), take that type off the rule yourself. See what type Windows calls
+the network now, and which types each rule covers:
+
+```
+Get-NetConnectionProfile
+Get-NetFirewallRule -Name SD-API-In-TCP | Format-List Name, Profile, Enabled
+Get-NetFirewallRule -DisplayName 'OpenSSH SSH Server*' | Format-List Name, DisplayName, Profile, Enabled
+```
+
+Keep a rule off Public networks, in an elevated PowerShell (the rule keeps the
+change across restarts):
+
+```
+Set-NetFirewallRule -Name SD-API-In-TCP -Profile Domain,Private
+Get-NetFirewallRule -DisplayName 'OpenSSH SSH Server*' | Set-NetFirewallRule -Profile Domain,Private
+```
+
+Or in Windows Defender Firewall with Advanced Security (`wf.msc`): Inbound
+Rules, the rule, Properties, Advanced, Profiles. Close ssh on every OpenSSH rule
+the second command lists, or another one still lets other computers in.
+
+**Close by network type, not by address.** SD does not recognise a rule narrowed
+to some remote addresses: `remote.ssh` and `remote.api` report it as reachable
+from this computer only, and an upgrade or reinstall of SD Core then sets the API
+to listen on this computer only.
+
+**SD shows and keeps your choice.** `remote.ssh` and `remote.api` with no word
+then report the door as "OFF on some networks" and name the types on which other
+computers may still connect; the installation check (`check-install.ps1`) lists
+it as information, with the command that reopens it. Both verbs also say where
+Windows Firewall does not filter a type at all (so other computers reach SD
+whatever its rule says) and where it blocks all incoming connections, and
+`remote.ssh` names any Block rule that wins over SD's, as `remote.api on` does
+(above). An upgrade keeps the choice: it does not change whom either rule admits.
+The uninstaller leaves the OpenSSH rule as it is; it removes the API rule, and
+when it keeps `sd.conf` with the API on, the next install puts the API rule back
+on the same types (if they could not be read, on every type, and the closing
+page says so). **Only `remote.ssh on` or `remote.api on`, or ticking the installer's
+box again, opens every type of network again.**
 
 ## append.sd.path
 
@@ -290,9 +351,8 @@ chosen with the keys `1` to `6`:
 | `5` TLS | this machine's TLS identity as `settings.report` gives it: the certificate fields and the public-key hash another SD server pins. Never the private key |
 | `6` remote administration | what `remote.sdsys` says with no keyword: the walls that remote administration for SDRADMIN stands behind, one line each (shut as delivered). `O` opens it (after its box; no word is typed) and gives **the terminal to the verb**, because the first opening makes the account and asks its Windows password twice; `F` shuts it. See Remote Administration over ssh. Below the report are two fields, **Local ssh users** and **Local API users**: the Windows users who may reach SDSYS from this computer, both empty as delivered. Up and Down choose a field; `U` adds a name to it (its box shows the warning; the name is not typed again), `X` removes a name chosen from the list, `C` clears the list. See [Reaching SDSYS from Your Own Login](22b-reaching-sdsys-from-your-own-login.html) |
 
-**`A` can end your own session.** Any move between `on`, `local` and `off` moves the listener, which SD
-opens only when it starts, so `A`'s form asks whether to restart SD now (`later` is the default), and a
-restart ends every SD session, this page's too. Answered `later`, the setting waits for the next start of SD.
+**`A` ends no session.** A move between `on`, `local` and `off` takes effect within ten seconds: SD moves
+its API listener without a restart.
 
 `remote.api`, `remote.ssh`, `delete.server`, `remote.sdsys off` and `local.sdsys` with `add`, `remove` or `clear` run through the routine all the toolkit pages use, each only after a
 box that shows the command and what it does was answered Run (**Cancel is what Enter chooses**); while the change runs the status line says

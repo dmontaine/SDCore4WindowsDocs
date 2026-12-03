@@ -85,7 +85,13 @@ server.
 **An ssh server that was already installed is left exactly as it was** unless you
 tick its box: the installer does not change who may reach it, whether its
 firewall rule (`OpenSSH-Server-In-TCP`, Windows' own shared rule) was open to the
-network or not. Ticking the box opens it to other computers on your network.
+network or not. Ticking the box opens it to other computers, on every type of
+network.
+
+**A server the installer adds, with its *Let other computers connect* box left
+unticked, is local in fact:** its firewall rule admits this computer only, and
+it listens on `127.0.0.1` and `::1` only, so it is local even on a network type
+where Windows Firewall does not filter.
 
 When the `ssh-server` folder was beside the installer, the installer keeps a copy
 of Microsoft's OpenSSH installer (about 6.5 MB) in the SD folder, whether or not
@@ -100,7 +106,7 @@ or `off`.
 | | Default |
 |---|---|
 | Provide the SD Core API (port 4247) | **unticked** |
-| Let other computers on your network reach it | **unticked** |
+| Let other computers reach it | **unticked** |
 
 **The API is off unless you ask for it.** Decline it and SD is installed with a
 configuration carrying no `APIPORT` line, so no socket is opened at all — not a
@@ -110,6 +116,19 @@ Again the second box is a child of the first. The pair appears only when there
 is no existing configuration file to read the answer from.
 
 Changed afterwards with `remote.api on`, `local` or `off`.
+
+**Security suggestion: "other computers" opens every network; close the ones
+you do not want.** Ticking either *Let other computers* box (and later
+`remote.ssh on` or `remote.api on`) opens the port on every type of network
+Windows knows — Domain, Private and Public — so remote workers reach SD whatever
+network the computer is on. To keep a type out (Public, say), take it off the
+rule yourself in an elevated PowerShell
+(`Set-NetFirewallRule -Name SD-API-In-TCP -Profile Domain,Private`, and the same
+for the OpenSSH rules) or in `wf.msc`. SD reports the door as "OFF on some
+networks", keeps your choice through upgrades and a kept-configuration
+reinstall, and opens every network again only when `remote.ssh on` or
+`remote.api on` is run, or the box is ticked again. The Administrator set's *Remote access and the machine*
+has the commands.
 
 ### 4. Python (no box)
 

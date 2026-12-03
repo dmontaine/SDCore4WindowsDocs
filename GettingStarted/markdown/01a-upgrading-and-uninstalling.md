@@ -210,15 +210,18 @@ puts it back as it was if you kept `sd.conf`.** Before the rule goes, the
 uninstaller notes whether it let other computers in (one value in the registry,
 `HKLM\SOFTWARE\SD\SetupNotes`, which only an administrator can write). If it did,
 and `sd.conf` is still there with the API switched on, the next install makes
-that open rule again, and says so on the closing page. **An API that was closed
+that open rule again, on the same types of network it had (an administrator may
+have closed some, as *Remote access and the machine* in the Administrator set
+describes; types that could not be read come back as every type), and says so on
+the closing page. **An API that was closed
 stays closed.** The note is removed by that install, and by any uninstall that
 leaves no `sd.conf`; a silent uninstall keeps `sd.conf` and so keeps the note.
 Change the setting at any time with `remote.api`.
 
-**A reinstall over a kept `sd.conf` does not ask who may reach ssh.** The three
-"let other computers on your network connect to this one over ssh" boxes are not
-shown. An ssh server that was already here keeps its firewall rule exactly as it
-was: open stays open, closed stays closed. A server the install adds itself is
+**A reinstall over a kept `sd.conf` does not ask who may reach ssh.** The
+"let other computers connect to this one over ssh" boxes are not shown. An ssh
+server that was already here keeps its firewall rule exactly as it was: open
+stays open, closed stays closed, and so do the types of network it is open on. A server the install adds itself is
 reachable from this computer only, as on a new machine; `remote.ssh` changes it
 afterwards. The "Install the OpenSSH server" box is still shown, and ssh is
 still limited to SD's accounts.
