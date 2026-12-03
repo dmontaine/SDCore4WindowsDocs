@@ -205,12 +205,15 @@ something else. It does restore `sshd_config`, keeping the original as
 `sshd_config.before-sd` — but it deliberately does **not** widen the firewall
 rule back, because restoring it would mean opening a port on the way out.
 
-**The uninstaller removes the SD Core API's own firewall rule, and a reinstall
-puts it back as it was if you kept `sd.conf`.** Before the rule goes, the
-uninstaller notes whether it let other computers in (one value in the registry,
+**When you keep the configuration (`sd.conf`), the uninstaller leaves the SD
+Core API's own firewall rule as it is** (2.0-1); when the configuration is
+deleted, the rule goes with it. With SD Core removed nothing listens on port
+4247, so a kept rule lets nothing in until SD Core is installed again. The
+uninstaller also notes whether it let other computers in (one value in the registry,
 `HKLM\SOFTWARE\SD\SetupNotes`, which only an administrator can write). If it did,
-and `sd.conf` is still there with the API switched on, the next install makes
-that open rule again, on the same types of network it had (an administrator may
+and `sd.conf` is still there with the API switched on, the next install sets
+that open rule again (updating the kept rule, or making it if it was removed in
+between), on the same types of network it had (an administrator may
 have closed some, as *Remote access and the machine* in the Administrator set
 describes; types that could not be read come back as every type), and says so on
 the closing page. **An API that was closed

@@ -299,10 +299,11 @@ Windows Firewall does not filter a type at all (so other computers reach SD
 whatever its rule says) and where it blocks all incoming connections, and
 `remote.ssh` names any Block rule that wins over SD's, as `remote.api on` does
 (above). An upgrade keeps the choice: it does not change whom either rule admits.
-The uninstaller leaves the OpenSSH rule as it is; it removes the API rule, and
-when it keeps `sd.conf` with the API on, the next install puts the API rule back
-on the same types (if they could not be read, on every type, and the closing
-page says so). **Only `remote.ssh on` or `remote.api on`, or ticking the installer's
+The uninstaller leaves the OpenSSH rule as it is, and the API rule too when it
+keeps `sd.conf` (2.0-1); it removes the API rule only with the configuration.
+When it keeps `sd.conf` with the API on, the next install sets the API rule
+again on the same types (if they could not be read, on every type, and the
+closing page says so). **Only `remote.ssh on` or `remote.api on`, or ticking the installer's
 box again, opens every type of network again.**
 
 **"ON" means this computer lets the connection in; it says nothing of the
