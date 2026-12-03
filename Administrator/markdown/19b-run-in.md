@@ -17,6 +17,7 @@ run.in acme catalog bp prog local no.query
 run.in acme decatalog prog
 run.in acme delete.catalog prog local
 run.in acme debug bp prog
+run.in acme run bp prog
 run.in acme compile.dict cust total
 ```
 
@@ -28,16 +29,29 @@ happens and says so ("run.in: the command did not finish; the session is back in
 Without this an administrator would be left in the account, with the command's reach, until typing
 `logto sdsys` (the administrator's way back by hand; it is refused to every session that did not start in SDSYS).
 
-### Debugging a program in another account: `run.in` *account* `debug` *file* *program*
+### `run` and `debug`: the program runs as the account
 
-The program does not run in your session. An SDSYS session's token is elevated for the whole session, so on
-Windows the SD service starts **a separate SD process of that account** for it, as the local Windows account
-`sdrunin`, with the account's own group and `sdusers`, no privileges and no administrator rights. It has no shell,
-no `os.execute` and no edit gates, and cannot start another process. The debugger appears in your window; while the
-program runs, its screen and keyboard are your window's. A resize of your window while it runs does not reach it.
-If the run cannot start, SD says why (message 12599).
+`run.in acme run bp prog` runs one program of the account, and `run.in acme debug bp prog` debugs
+it. Neither runs in your session. The SD service starts the program in **a separate SD session whose
+Windows identity is the account's**:
 
-The installer creates the local account `sdrunin`; nobody can sign in as it, and uninstalling removes it.
+- for a **user** account, the account's own Windows user, unelevated (if that user is a Windows
+  administrator, its Administrators group is not used, as without "Run as administrator");
+- for a **group** account, the local Windows account `sdrunin`, holding only that account's group
+  and `sdusers`. The installer makes `sdrunin`; nobody can sign in as it, and uninstalling removes it.
+
+In that session the account's own switches apply in full, `sh` and `os.execute` included, and its
+`login` paragraph runs. Its edit gates are the account's, and it has no privileges and none of the
+administrator's rights. This is how you test a program as its users run it, including one that runs
+operating system commands. The program uses your window's screen and keyboard (a resize of your window
+while it runs does not reach it; for `debug` the debugger appears in your window), and you are back in
+SDSYS when it ends. If it ends with a non-zero status, run.in says so: *run.in: the program in account
+acme ended with status 1*. If the run cannot start, SD says why (messages 12759 for `run`, 12599 for
+`debug`).
+
+The account's own sign-on rules still apply. A suspended account is refused, as it is to its users.
+The audit trail records `run.in begin account=acme command=run bp prog process=separate as=account`
+and `run.in end account=acme command=run as=account status=0`.
 
 > **Security warning.** The program can do whatever a session of that account can do, including changing that
 > account's files. Its output goes to your elevated window as it writes it, as it would on Linux, so a program
@@ -47,20 +61,29 @@ The installer creates the local account `sdrunin`; nobody can sign in as it, and
 
 ### What it checks before it changes anything
 
-The account and every name are one plain word (a-z, 0-9, dot, dash and underscore, a letter or digit
-first, at most 64 characters, and not a word SD reads as an option); each option is on that
-command's own list and is given once; the first name of `basic`, `catalog` and `compile.dict` is a
-file in **that account's** VOC. **The command SD runs is built from those words and is never the
+The account, and the one name of `decatalog` and `delete.catalog`, are one plain word (a-z, 0-9,
+dot, dash and underscore, a letter or digit first, at most 64 characters, and not a word SD reads as
+an option); a file or program name is a record id that must exist in the account (below); each
+option is on that command's own list and is given once; the first name of `basic`, `catalog`,
+`debug`, `run` and `compile.dict` is a file in **that account's** VOC. **The command SD runs is built from those words and is never the
 text you typed.** **`basic` is always given `no.catalog`**, so a `$catalog` directive in the
 account's source (or in a file it includes, or in its `$BASIC.OPTIONS`) is not acted on: without
 it, compiling the source as the administrator would catalog it as the administrator, in the global
 catalog if the directive says `global`. To catalog a program of an account, say so:
-`run.in acme catalog bp prog`. `run.in` does not start the account's `login` paragraph (it would
-run with the administrator's rights), and it does not nest.
+`run.in acme catalog bp prog`. For the commands it runs in your session, `run.in` does not start
+the account's `login` paragraph (it would run with the administrator's rights), and it does not nest.
 
-### The command does not run as the administrator
+**File and program names may be in any case.** For `basic`, `catalog`, `debug`, `run` and
+`compile.dict`, the file and the program (or item) must exist in the account. Each is looked up as
+typed, then in lower case, then in upper case, so `run.in acme basic BP MAINPROG` compiles a QM
+program kept under its upper-case name. A name with a space, a quote, a backslash or a control
+character is refused, and so is a missing one: *run.in: MAINPROG is not in BP in account acme;
+nothing was run*. A file whose data has a trigger is refused before the name is looked up in it.
+For `run` and `debug` the names may hold letters, digits and `. _ - $ % # & + = ,` only.
 
-The account's files, VOC and programs are written by the account's user, so nothing in them is
+### `basic`, `catalog`, `decatalog`, `delete.catalog` and `compile.dict`: the command does not run as the administrator
+
+These five run in your session. The account's files, VOC and programs are written by the account's user, so nothing in them is
 trusted. For the command itself the administrator flag is **off**, only the edit gate the command
 needs is on (`bp-edit` for `basic`, `catalog`, `decatalog` and `delete.catalog`, `dict-edit` for
 `compile.dict`), and `sh` and `os.execute` are off whatever the account's own switches say.
