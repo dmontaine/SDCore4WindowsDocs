@@ -197,9 +197,10 @@ PowerShell prompt. This is what each failure means until it is put right:
   and reuses the settings. **Deleting the database is permanent**: every SD
   Core account, every password and all data stored in them, including SDSYS.
   If you delete only the configuration file, a reinstall writes a fresh one.
-  The configuration is `sd.conf` and the `sd-tls` folder beside it (the
-  remote API setting and the TLS certificate); since 2.0-1 the two are kept
-  or deleted together, as on Linux.
+  Since 2.0-1, as on Linux, the remote API setting (`sd-tls\sdsys-api`) is
+  part of the configuration, and the TLS certificate (the rest of `sd-tls`)
+  belongs to the database: it is kept whenever the database is, so a client
+  that checks the server's key still trusts it after a reinstall.
 - **Accounts you keep** remain ordinary Windows accounts, with their
   passwords, and are no longer confined to ssh. Your own account is always
   kept. A profile whose registry hive is still loaded cannot be deleted until
