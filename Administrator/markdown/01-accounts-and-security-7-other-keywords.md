@@ -66,8 +66,9 @@ account is refused before the word is read, whatever you asked for, with *"modif
 does not change sdsys, the administrator; its remote access is opened and shut with remote.sdsys"* (SDSYS's own routes are not a `modify.account` setting; see
 [Read this before anything
 else](01-accounts-and-security.html#read-this-before-anything-else-being-sdsys-is-the-whole-of-it)).
-A group account is refused too for the `sh-on`/`sh-off`/`os-on`/`os-off` forms: it
-has no Windows user to hold the switch.
+An `other` account is refused too for the `sh-on`/`sh-off`/`os-on`/`os-off` forms: it
+has no Windows user to hold the switch. A group account may have them (2.0-1): they
+are off until you turn them on, and then every member has them in that account.
 
 **Upgrading keeps what accounts have.** The installer carries `sh` and
 `OS.EXECUTE` into each account once, from what the earlier system had given its

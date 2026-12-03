@@ -191,7 +191,7 @@ turns the switch on, which is the delivered state.
 to the account the person is *in*: it is read at sign-on, again at `logto` into
 another account, and given back when `logto` returns, and the API server reads it
 at every entry to an account. A change takes effect the next time the account is
-entered. It may be set on a group account, as `sd-on` may (`sh-on` may not).
+entered. It may be set on a group account, as `sd-on` and `sh-on` may.
 **SDSYS is never refused**, and an SDSYS session over the API is given the
 switch on when it signs on. If the switch already had the value asked for, SD
 says only that the account already had that access and that nothing changed.

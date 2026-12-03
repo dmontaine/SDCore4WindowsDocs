@@ -130,9 +130,12 @@ fred is not permitted to use the operating system shell
 ```
 
 is message 10053, and it names the person who signed in (`@logname`), not the
-account. **A group account or an `other` account is refused `sh-on` and `os-on`**
-("is a group account and has no Windows user, so it has no shell to permit"): a
-shell is a fact about a person, and a group account is not one.
+account. **An `other` account is refused `sh-on` and `os-on`** ("has no Windows
+user of its own, so it has no shell to permit"). **A group account may have
+them (2.0-1)**, off until you turn them on, with `create.account group` or
+`modify.account`. Then every member of the group has them while in that account,
+so all its members have the same access. A shell or command started there runs as
+the member who entered it, with that member's Windows rights.
 
 **The upgrade copies the old list once.** When SD was installed over a system
 that kept `os.users`, the installer's `upgrade_gates` step copied, once, what the
