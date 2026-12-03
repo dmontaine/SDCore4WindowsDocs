@@ -51,8 +51,9 @@ the first reasons; the audit trail gets one line per account:
 **`U` puts the last global change back.** Before each record is written, the record as it was is
 kept in `&entries.undo&`, a file of SDSYS's own account; the first time, a box shows the command
 that makes it (`create.file &entries.undo&`) and nothing is changed unless it is made. Because it
-holds records from other accounts, each use makes it, and its dictionary, readable by SYSTEM and the
-administrators only; if that cannot be done, nothing is changed. `copy.to.account` keeps a replaced
+holds records from other accounts, each use makes it, and its dictionary, readable by the SDSYS
+account and SYSTEM only, owned by SDSYS: no other Windows administrator can read it (2.0-1); if that
+cannot be done, nothing is changed. Uninstalling with the database deleted takes the file back first. `copy.to.account` keeps a replaced
 record in the same file, the same way. It holds the
 last run only: a new run replaces it. `U` (offered while there is a run that has not been put back)
 shows a box titled *Put these records back?* (Run or Cancel) and then puts back each record **only

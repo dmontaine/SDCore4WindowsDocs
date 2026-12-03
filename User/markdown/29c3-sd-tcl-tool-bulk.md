@@ -108,7 +108,7 @@ with no data. After a run the dry run is spent: **R** makes another.
 `create.file &bulk.undo&`. The page uses it only if it is a dynamic file with that name standing in your own
 account directory that the system lets you change: a VOC name pointed at a program file, a dictionary or a file
 elsewhere is refused, and nothing is applied or put back. In SDSYS's own account the file is made readable by
-SYSTEM and the administrators only, each time it is used; if that cannot be done, nothing is applied. It holds **the last run only** (a new run replaces it): a header and, for each
+the SDSYS account and SYSTEM only (no other Windows administrator), each time it is used; if that cannot be done, nothing is applied. It holds **the last run only** (a new run replaces it): a header and, for each
 record changed, its id, a digest of what the run wrote and the record as it was. **U** puts the last run back,
 after a box (Run is the one step, Cancel what Enter chooses). A record is put back **only if it is still exactly what the run
 wrote**: one changed since, one gone, one another session has locked, is left alone and counted (a locked one can
