@@ -59,9 +59,8 @@ Once signed in, SDRADMIN can type, with the console's own words:
 A helper checks every word and runs the command as the administrator would at the console. Every request is in the
 audit trail, and in `C:\ProgramData\SD\remote-admin\broker.log`, which only administrators can read.
 
-From the remote session, `remote.api on` and `remote.api off` do not restart SD: the firewall part takes effect at
-once, and the listener opens or closes the next time SD starts. To restart now, type the command at the console and
-answer `y`. `remote.ssh off` from the remote session keeps the session it was typed in, but no other computer can then
+From the remote session, `remote.api on`, `local` and `off` take effect as they do at the console: the firewall part at
+once, the listener within ten seconds, with no restart (2.0-1). `remote.ssh off` from the remote session keeps the session it was typed in, but no other computer can then
 sign in over ssh, SDRADMIN included, until `remote.ssh on` is typed at the console; remote administration itself
 stays on.
 

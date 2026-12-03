@@ -116,6 +116,13 @@ Every reason, warning and caveat that used to appear on them is here.
   Set-LocalUser -Name SDSYS -Password (Read-Host -AsSecureString)
   ```
 
+- **SDSYS's SD Core password** (2.0-1). It is not SDSYS's Windows password. It
+  is the password ssh and the SD API check for SDSYS, once remote
+  administration is opened. The finishing window asks it after the Windows
+  password, with the same rule and three tries. Enter keeps the one SDSYS
+  already has, or, when it has none, leaves SD Core to ask at SDSYS's first
+  elevated sign-in, as before 2.0-1.
+
 - **Your own SD Core password.** It is not your Windows password and does not
   replace it. It is needed only to reach SD Core from another computer, over
   ssh or the SD API. Without one, your account works at the keyboard but not
@@ -190,6 +197,9 @@ PowerShell prompt. This is what each failure means until it is put right:
   and reuses the settings. **Deleting the database is permanent**: every SD
   Core account, every password and all data stored in them, including SDSYS.
   If you delete only the configuration file, a reinstall writes a fresh one.
+  The configuration is `sd.conf` and the `sd-tls` folder beside it (the
+  remote API setting and the TLS certificate); since 2.0-1 the two are kept
+  or deleted together, as on Linux.
 - **Accounts you keep** remain ordinary Windows accounts, with their
   passwords, and are no longer confined to ssh. Your own account is always
   kept. A profile whose registry hive is still loaded cannot be deleted until

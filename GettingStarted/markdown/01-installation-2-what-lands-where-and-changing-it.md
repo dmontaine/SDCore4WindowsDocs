@@ -148,8 +148,9 @@ powershell -ExecutionPolicy Bypass -File "C:\Program Files\SD\api-firewall.ps1" 
 
 The wizard's last page lists what Setup did, and any step that did not
 complete with the command to run. There are no popups. The installer then
-**finishes, and opens a window** with three steps in turn: the SDSYS password,
-your own SD Core password if you have none yet, and the installation check. It
+**finishes, and opens a window** with four steps in turn: the SDSYS Windows password,
+SDSYS's SD Core password (2.0-1), your own SD Core password if you have none yet,
+and the installation check. It
 does not leave a wizard page waiting behind the session.
 
 A Start Menu entry, **Check the SD installation**, runs the check again at any

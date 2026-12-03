@@ -327,7 +327,8 @@ block.term Hi 2
 ## Printing on this port
 
 **A named printer is a Windows printer**, and printing goes to the Windows
-spooler rather than to a POSIX print command. There is no `lp` and no PostScript
+spooler rather than to a POSIX print command, unless the administrator has set
+`SPOOLER` to a print command (2.0-1). There is no `lp` and no PostScript
 pipeline. The consequences for a report that assumed either are set out in
 [SD Basic - Printing](13-sd-basic-printing.html#printing-on-this-port), and they
 apply the same way to a unit set up with `setptr`.

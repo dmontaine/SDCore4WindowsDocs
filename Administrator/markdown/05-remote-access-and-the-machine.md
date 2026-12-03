@@ -179,7 +179,7 @@ rather than reporting a state it cannot have.
 ## remote.api
 
 ```
-remote.api {on | local | off {restart | no.restart}}
+remote.api {on | local | off}
 ```
 
 | | |
@@ -195,18 +195,14 @@ reach it. `local` sets both narrow: a loopback listener and the rule shut, so
 Windows never asks whether to let SD's listener through, as it did when
 `local` still listened on every address.
 
-**SD opens its socket when it starts, so any move between `on`, `local` and
-`off` offers to restart SD.** The firewall part takes effect at once.
+**A move between `on`, `local` and `off` takes effect within ten seconds**
+(2.0-1): SD moves its API socket without a restart, and no session ends. The
+firewall part takes effect at once. `sd.conf` keeps the setting for SD's next
+start.
 
-**The restart ends every SD session, including the one that asked for it.** The
-verb says so in the question rather than afterwards. Declining leaves the
-setting written and it takes effect when SD is next started.
-
-**`restart` or `no.restart` after the word answers that question in advance**,
-so nothing is asked: `restart` restarts SD if the listener moved, `no.restart`
-leaves the change for SD's next start. The `tool.remote` page runs it with
-`no.restart` and, when the listener moved, asks in a box of its own (below). A move between `on` and `local` restarts
-nothing either way.
+**`restart` and `no.restart` are still accepted after the word**, and change
+nothing; until 2.0-1 SD opened its socket only when it started, and they
+answered whether to restart it.
 
 If the listener is set but the firewall rule cannot be written, the verb says
 which half succeeded and prints the two commands that set the rule by hand.
