@@ -218,4 +218,4 @@ account's own directory when it opens an operating-system file by pathname (plus
 any directory the administrator listed in `NETDIRS`); an account that holds
 `os-on` is held only by Windows's permissions on its user. What the session
 may do inside the files SD itself opens is whatever Windows lets its user do — see
-[API access](09-api-access.html#a-session-is-confined-to-its-own-account).
+[API access](09a-api-access-what-a-session-may-do.html#a-session-is-confined-to-its-own-account).

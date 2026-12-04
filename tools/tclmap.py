@@ -185,7 +185,11 @@ DOCS = [
  # PATH tools; Linux leaves both to the distribution), so they are explained on
  # 05 with remote.api, remote.ssh and tool.remote.
  ('Administrator', '05-remote-access-and-the-machine.md', """
-   append.sd.path remote.api remote.ssh ssh.server tool.remote
+   remote.api remote.ssh ssh.server
+ """),
+ # 4 Dec 26 (RELEASE_1.1 451): 05 split at "Every network"; append.sd.path and tool.remote are explained on 05a.
+ ('Administrator', '05a-remote-access-networks-and-tool-remote.md', """
+   append.sd.path tool.remote
  """),
  # S.65 (SDNet): the three server-definition verbs, SDSYS's alone (voc_template), and
  # delete.netlogin and set.netlogin, a person's own login on a server; in newvoc, so in every VOC.

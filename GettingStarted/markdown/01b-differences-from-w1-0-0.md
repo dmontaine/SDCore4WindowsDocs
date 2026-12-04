@@ -107,7 +107,7 @@ service account. Before this, every API session ran as LocalSystem and only
 *pretended* to be you for some checks — it could read or write anything
 LocalSystem could, even though the files it created were correctly owned by
 you. Now it can only reach what your own Windows account may. See
-[An API session runs as you](09-api-access.html#an-api-session-runs-as-you).
+[An API session runs as you](09a-api-access-what-a-session-may-do.html#an-api-session-runs-as-you).
 
 > **What might stop working, and it is the point rather than a fault.** An
 > API program that used to read or write a file your Windows account has no
@@ -120,7 +120,7 @@ you. Now it can only reach what your own Windows account may. See
 Windows will not let a process started the way an API login starts one
 launch anything that needs a desktop — which includes PowerShell. Console
 sessions and ssh are unaffected. See
-[`sh` and `OS.EXECUTE` over the API](09-api-access.html#sh-and-osexecute-over-the-api).
+[`sh` and `OS.EXECUTE` over the API](09a-api-access-what-a-session-may-do.html#sh-and-osexecute-over-the-api).
 
 ## The API port is 4247
 
