@@ -286,10 +286,13 @@ Or in Windows Defender Firewall with Advanced Security (`wf.msc`): Inbound
 Rules, the rule, Properties, Advanced, Profiles. Close ssh on every OpenSSH rule
 the second command lists, or another one still lets other computers in.
 
-**Close by network type, not by address.** SD does not recognise a rule narrowed
-to some remote addresses: `remote.ssh` and `remote.api` report it as reachable
-from this computer only, and an upgrade or reinstall of SD Core then sets the API
-to listen on this computer only.
+**Or narrow it by address.** You may instead limit a rule to some remote
+addresses (Properties, Scope, Remote IP address). `remote.ssh` and `remote.api`
+then report the door as "ON for some addresses only" and name the addresses.
+SD keeps that narrowing as it keeps the network types (below): an upgrade
+leaves the rule as it is, and when the uninstaller keeps `sd.conf` with the API
+on, the next install puts the API rule back on the same addresses (2.0-1).
+Only `remote.api on` or `remote.ssh on` opens the rule to every address again.
 
 **SD shows and keeps your choice.** `remote.ssh` and `remote.api` with no word
 then report the door as "OFF on some networks" and name the types on which other
