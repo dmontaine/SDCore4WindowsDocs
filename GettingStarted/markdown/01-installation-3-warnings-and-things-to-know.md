@@ -50,6 +50,13 @@ Every reason, warning and caveat that used to appear on them is here.
   says so and stops before changing anything. Remove the other server, or
   return the configuration to the way Windows shipped it, and run the
   installer again.
+- **A removed ssh server's settings stop the install.** Removing the OpenSSH
+  server leaves its folder, `C:\ProgramData\ssh`, behind: its `sshd_config`,
+  the server's host keys and `administrators_authorized_keys`. With no server
+  installed SD cannot tell whether those settings were changed, so the
+  installer names the file and stops. Move the folder somewhere else and run
+  the installer again. SD does not move it for you because it holds keys: keep
+  it if you may want them back, or delete it if you do not.
 - **Installing OpenSSH can take time when it has to be downloaded.** From the
   `ssh-server` folder it is quick. Without that folder it downloads from Windows
   Update and can take up to 30 minutes. Do not stop it, and expect it to want a
