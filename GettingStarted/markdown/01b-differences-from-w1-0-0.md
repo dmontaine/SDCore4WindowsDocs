@@ -116,10 +116,10 @@ you. Now it can only reach what your own Windows account may. See
 > says it cannot open a file, check that file's Windows permissions for the
 > account the API session logs in as.
 
-**`SH` and `OS.EXECUTE` do not work from an API session in this release.**
-Windows will not let a process started the way an API login starts one
-launch anything that needs a desktop — which includes PowerShell. Console
-sessions and ssh are unaffected. See
+**`SH` and `OS.EXECUTE` did not work from an API session in WC2.0-0; from
+WC2.0-1 they do,** for an account allowed them, as the account's own Windows
+user. In WC2.0-0 a process started the way an API login starts one could not
+launch anything that needs a desktop, PowerShell included. See
 [`sh` and `OS.EXECUTE` over the API](09a-api-access-what-a-session-may-do.html#sh-and-osexecute-over-the-api).
 
 ## The API port is 4247
@@ -310,8 +310,9 @@ freely.
 - **An API program that reads or writes files your own Windows account
   cannot** will now be refused, where an unprivileged-looking session used
   to have LocalSystem's reach without asking.
-- **`SH` or `OS.EXECUTE` from a program that logs in over the API** cannot
-  launch anything in this release; move that work to the console or ssh.
+- **`SH` or `OS.EXECUTE` from a program that logs in over the API** could not
+  launch anything in WC2.0-0 (move that work to the console or ssh there); from
+  WC2.0-1 it can.
 - **`ssh -L` / `-R` / `-D` (port forwarding) against the machine** is
   refused.
 - **`CREATE.FILE ... CASE`** is refused; every file is nocase now.
