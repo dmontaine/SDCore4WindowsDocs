@@ -41,8 +41,9 @@ Windows identity is the account's**:
   and `sdusers`. The installer makes `sdrunin`; nobody can sign in as it, and uninstalling removes it.
 
 In that session the account's own switches apply in full, `sh` and `os.execute` included, and its
-`login` paragraph runs. Its edit gates are the account's, and it has no privileges and none of the
-administrator's rights. This is how you test a program as its users run it, including one that runs
+`login` paragraph runs. Its edit gates are the account's, and it has none of the administrator's
+rights. It holds one Windows privilege, SeChangeNotifyPrivilege ("Bypass traverse checking", which every
+Windows sign-in holds); SD removes every other one. Programs such as `whoami` do not run without it. This is how you test a program as its users run it, including one that runs
 operating system commands. The program uses your window's screen and keyboard (a resize of your window
 while it runs does not reach it; for `debug` the debugger appears in your window), and you are back in
 SDSYS when it ends. If it ends with a non-zero status, run.in says so: *run.in: the program in account
